@@ -1,1 +1,2 @@
-# orion-incident-recovery
+# ORION Incident Recovery
+Reconstructed Docker Compose prototype: PostgreSQL, FastAPI and failure simulator. Set OPENAI_API_KEY locally and run `docker compose up --build`. Visit http://localhost:8000/docs; GET /incidents lists history; POST /incidents/{id}/diagnose requests a structured diagnosis. A deterministic allowlist and runbook check gate simulated recovery. No actual service restart is performed. Local demo credentials only; no production authentication. Dashboard UI, real signal collection, live diagnosis and container verification remain pending. Policy tests are written but not executed.
