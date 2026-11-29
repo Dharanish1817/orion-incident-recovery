@@ -3,3 +3,6 @@ uvicorn
 psycopg[binary]
 openai
 pytest
+streamlit
+requests
+pandas
