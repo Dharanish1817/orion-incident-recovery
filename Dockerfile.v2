@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements-v2.txt .
+RUN pip install --no-cache-dir -r requirements-v2.txt
+COPY orion_v2 ./orion_v2
+CMD ["uvicorn","orion_v2.api:app","--host","0.0.0.0","--port","8000"]
