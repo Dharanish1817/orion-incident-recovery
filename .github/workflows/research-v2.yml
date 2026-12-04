@@ -1,0 +1,20 @@
+name: ORION v2 research
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-v2.txt
+      - run: python -m pytest -q orion_v2
+      - run: python -m orion_v2.benchmark --output results/rules.json
+      - run: python -m orion_v2.benchmark --graph --output results/langgraph.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orion-v2-research-results
+          path: results/*.json
